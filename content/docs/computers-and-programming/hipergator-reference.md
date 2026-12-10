@@ -234,8 +234,24 @@ It is faster and easier to install binary packages (because they don't need to u
 install.packages("units", repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/rhel9/latest"))
 ```
 
-To set R to always use the repository when running on the HiPerGator add the following text to `~/.Rprofile`: `options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/rhel9/latest"))`. To check if this is working open R and run `getOption("repos")` and make sure the posit url above is shown.
+To set R to always use the repository when running on the HiPerGator add the following text to `~/.Rprofile`:
 
+
+```
+options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/rhel9/latest"))
+
+local({
+  ua <- sprintf("R (%s)", paste(getRversion(), R.version$platform,
+                                R.version$arch, R.version$os))
+  options(
+    download.file.method = "curl",
+    download.file.extra  = sprintf('-L -A "%s"', ua)
+  )
+})
+```
+
+
+ To check if this is working open R and run `getOption("repos")` and make sure the posit url above is shown.
 
 Further reading: https://cran4linux.github.io/rspm/
   
